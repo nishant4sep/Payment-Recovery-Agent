@@ -1,0 +1,16 @@
+{
+  "name": "payment-recovery-agent",
+  "version": "1.0.0",
+  "description": "AI agent that observes failed payments, reasons about the cause, decides a recovery strategy, acts (simulated), verifies outcomes and logs a full audit trail. Razorpay AI Buildathon 2026 - Track 3.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node scripts/generateData.js",
+    "test": "node --test tests/logic.test.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "better-sqlite3": "^12.2.0",
+    "express": "^4.21.2"
+  }
+}

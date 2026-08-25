@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Recovery Agent — Track 3</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Payment Recovery Agent</h1>
+      <p class="sub">OBSERVE → REASON → DECIDE → ACT → VERIFY → LOG &nbsp;·&nbsp; Razorpay AI Buildathon 2026 · Track 3 · simulated data</p>
+    </div>
+    <div class="actions">
+      <button id="btn-run10" class="btn">▶ Process next 10</button>
+      <button id="btn-runall" class="btn primary">⚡ Process all</button>
+      <button id="btn-export" class="btn ghost">⬇ Export audit CSV</button>
+      <button id="btn-reset" class="btn danger ghost">↺ Reset demo data</button>
+    </div>
+  </header>
+
+  <section class="kpis">
+    <div class="card kpi"><span class="kpi-label">₹ at risk</span><span id="kpi-risk" class="kpi-value">—</span><span id="kpi-txns" class="kpi-foot">— txns observed</span></div>
+    <div class="card kpi good"><span class="kpi-label">₹ recovered</span><span id="kpi-recovered" class="kpi-value">—</span><span id="kpi-recovered-n" class="kpi-foot">— txns recovered</span></div>
+    <div class="card kpi accent"><span class="kpi-label">Recovery rate</span><span id="kpi-rate" class="kpi-value">—</span><span id="kpi-attempts" class="kpi-foot">— recovery attempts made</span></div>
+    <div class="card kpi warn"><span class="kpi-label">Pending queue / exhausted</span><span id="kpi-pending" class="kpi-value">—</span><span id="kpi-audit" class="kpi-foot">— audit trail entries</span></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Recovery rate by strategy</h2>
+      <div id="strategy-chart" class="bars"></div>
+    </div>
+    <div class="card">
+      <h2>Breakdown by failure reason</h2>
+      <table class="tbl" id="reason-table">
+        <thead><tr><th>Failure reason</th><th>Txns</th><th>Rec.</th><th>₹ rec.</th><th>Rate</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Failed payment ledger <span class="hint">— click a row for the full agent reasoning trail</span></h2>
+    <table class="tbl clickable" id="txn-table">
+      <thead>
+        <tr>
+          <th>Transaction</th><th>Amount</th><th>Method</th><th>Gateway code</th>
+          <th>Diagnosed reason</th><th>Strategy</th><th>Attempts</th><th>Status</th><th>Recovered</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <aside id="drawer" class="drawer hidden">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawer-title">Trail</h2>
+        <p id="drawer-sub" class="sub"></p>
+      </div>
+      <button id="drawer-close" class="btn ghost">✕ Close</button>
+    </div>
+    <div id="trail"></div>
+  </aside>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <footer>Simulated execution only — no real payment gateway, no real money movement, no API keys.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
